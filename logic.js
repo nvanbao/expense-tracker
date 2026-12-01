@@ -69,6 +69,15 @@ function filterByMonth(expenses, month) {
     return expenses.filter((e) => e.date.startsWith(month + "-"));
 }
 
+function filterExpenses(expenses, { month = "", category = "", query = "" } = {}) {
+    const q = query.trim().toLowerCase();
+    return filterByMonth(expenses, month).filter((e) => {
+        if (category && e.category !== category) return false;
+        if (q && !e.note.toLowerCase().includes(q) && !e.category.toLowerCase().includes(q)) return false;
+        return true;
+    });
+}
+
 function totalAmount(expenses) {
     return expenses.reduce((sum, e) => sum + e.amount, 0);
 }
@@ -121,6 +130,7 @@ if (typeof module !== "undefined" && module.exports) {
         updateExpense,
         sortNewestFirst,
         filterByMonth,
+        filterExpenses,
         totalAmount,
         budgetStatus,
         totalsByCategory,
