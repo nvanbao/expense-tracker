@@ -6,6 +6,7 @@ const {
     formatVND,
     isValidDate,
     createExpense,
+    updateExpense,
     sortNewestFirst,
     filterByMonth,
     totalAmount,
@@ -128,4 +129,23 @@ test("toCsv: có tiêu đề, ngày mới trước, escape dấu phẩy và nhá
 
 test("toCsv: danh sách rỗng chỉ có dòng tiêu đề", () => {
     assert.equal(toCsv([]), "date,category,amount,note");
+});
+
+test("updateExpense: cập nhật khoản chi theo id, không đổi mảng gốc", () => {
+    const updated = updateExpense(SAMPLE, 2, {
+        amount: "45k",
+        category: "Đi lại",
+        note: "  Đổ xăng A95 ",
+        date: "2026-12-02",
+    });
+    assert.equal(updated[1].amount, 45000);
+    assert.equal(updated[1].note, "Đổ xăng A95");
+    assert.equal(updated[1].date, "2026-12-02");
+    assert.equal(SAMPLE[1].amount, 30000);
+});
+
+test("updateExpense: báo lỗi khi id không tồn tại hoặc dữ liệu sai", () => {
+    const valid = { amount: "10k", category: "Khác", note: "", date: "2026-12-01" };
+    assert.throws(() => updateExpense(SAMPLE, 999, valid), /Không tìm thấy/);
+    assert.throws(() => updateExpense(SAMPLE, 1, { ...valid, amount: "abc" }), /Số tiền/);
 });
