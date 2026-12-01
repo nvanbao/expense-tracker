@@ -9,6 +9,7 @@ const {
     updateExpense,
     sortNewestFirst,
     filterByMonth,
+    filterExpenses,
     totalAmount,
     budgetStatus,
     totalsByCategory,
@@ -173,4 +174,21 @@ test("budgetStatus: trong ngưỡng an toàn, cảnh báo và vượt mức", ()
         percent: 120,
         status: "exceeded",
     });
+});
+
+test("filterExpenses: lọc theo danh mục", () => {
+    assert.deepEqual(filterExpenses(SAMPLE, { category: "Ăn uống" }).map((e) => e.id), [1, 3]);
+    assert.equal(filterExpenses(SAMPLE, { category: "Giải trí" }).length, 0);
+});
+
+test("filterExpenses: tìm kiếm theo từ khóa không phân biệt hoa thường", () => {
+    assert.deepEqual(filterExpenses(SAMPLE, { query: "python" }).map((e) => e.id), [4]);
+    assert.deepEqual(filterExpenses(SAMPLE, { query: "  SỮA " }).map((e) => e.id), [3]);
+});
+
+test("filterExpenses: kết hợp lọc tháng, danh mục và từ khóa", () => {
+    assert.deepEqual(
+        filterExpenses(SAMPLE, { month: "2026-12", category: "Ăn uống", query: "bánh" }).map((e) => e.id),
+        [3]
+    );
 });
