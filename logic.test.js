@@ -10,6 +10,7 @@ const {
     sortNewestFirst,
     filterByMonth,
     totalAmount,
+    budgetStatus,
     totalsByCategory,
     toCsv,
 } = require("./logic.js");
@@ -148,4 +149,28 @@ test("updateExpense: báo lỗi khi id không tồn tại hoặc dữ liệu sai
     const valid = { amount: "10k", category: "Khác", note: "", date: "2026-12-01" };
     assert.throws(() => updateExpense(SAMPLE, 999, valid), /Không tìm thấy/);
     assert.throws(() => updateExpense(SAMPLE, 1, { ...valid, amount: "abc" }), /Số tiền/);
+});
+
+test("budgetStatus: trả về null khi chưa đặt hoặc ngân sách không hợp lệ", () => {
+    assert.equal(budgetStatus(100000, null), null);
+    assert.equal(budgetStatus(100000, 0), null);
+    assert.equal(budgetStatus(100000, -50000), null);
+});
+
+test("budgetStatus: trong ngưỡng an toàn, cảnh báo và vượt mức", () => {
+    assert.deepEqual(budgetStatus(500000, 1000000), {
+        budget: 1000000,
+        spent: 500000,
+        remaining: 500000,
+        percent: 50,
+        status: "ok",
+    });
+    assert.equal(budgetStatus(800000, 1000000).status, "warning");
+    assert.deepEqual(budgetStatus(1200000, 1000000), {
+        budget: 1000000,
+        spent: 1200000,
+        remaining: -200000,
+        percent: 120,
+        status: "exceeded",
+    });
 });
