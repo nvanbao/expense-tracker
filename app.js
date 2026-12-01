@@ -8,6 +8,8 @@ const dateInput = document.getElementById("date");
 const errorEl = document.getElementById("form-error");
 const listEl = document.getElementById("expense-list");
 const emptyEl = document.getElementById("empty");
+const totalEl = document.getElementById("total");
+const monthInput = document.getElementById("month-filter");
 
 function isExpenseShape(e) {
     return (
@@ -55,13 +57,27 @@ CATEGORIES.forEach((name) => {
 });
 dateInput.value = todayString();
 
+function removeExpense(id) {
+    expenses = expenses.filter((e) => e.id !== id);
+    saveExpenses();
+    render();
+}
+
 function render() {
-    const items = sortNewestFirst(expenses);
+    const items = sortNewestFirst(filterByMonth(expenses, monthInput.value));
     listEl.innerHTML = "";
     emptyEl.hidden = items.length > 0;
+    totalEl.textContent = `Tổng chi: ${formatVND(totalAmount(items))}`;
     items.forEach((e) => {
         const li = document.createElement("li");
-        li.textContent = `${e.date} · ${e.category} · ${formatVND(e.amount)}` + (e.note ? ` · ${e.note}` : "");
+        const text = document.createElement("span");
+        text.textContent = `${e.date} · ${e.category} · ${formatVND(e.amount)}` + (e.note ? ` · ${e.note}` : "");
+        const removeBtn = document.createElement("button");
+        removeBtn.textContent = "Xóa";
+        removeBtn.className = "remove";
+        removeBtn.addEventListener("click", () => removeExpense(e.id));
+        li.appendChild(text);
+        li.appendChild(removeBtn);
         listEl.appendChild(li);
     });
 }
@@ -90,6 +106,13 @@ form.addEventListener("submit", (event) => {
     noteInput.value = "";
     errorEl.textContent = "";
     amountInput.focus();
+    render();
+});
+
+monthInput.addEventListener("change", render);
+
+document.getElementById("clear-month").addEventListener("click", () => {
+    monthInput.value = "";
     render();
 });
 
