@@ -1,7 +1,17 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 
-const { parseAmount, formatVND, isValidDate, createExpense } = require("./logic.js");
+const {
+    parseAmount,
+    formatVND,
+    isValidDate,
+    createExpense,
+    sortNewestFirst,
+    filterByMonth,
+    totalAmount,
+    totalsByCategory,
+    toCsv,
+} = require("./logic.js");
 
 test("parseAmount: số nguyên thường", () => {
     assert.equal(parseAmount("50000"), 50000);
@@ -72,4 +82,50 @@ test("createExpense: báo lỗi khi dữ liệu không hợp lệ", () => {
     assert.throws(() => createExpense({ ...base, amount: "abc" }, 1), /Số tiền/);
     assert.throws(() => createExpense({ ...base, category: "Bay lắc" }, 1), /Danh mục/);
     assert.throws(() => createExpense({ ...base, date: "2026-02-30" }, 1), /Ngày/);
+});
+
+const SAMPLE = [
+    { id: 1, amount: 50000, category: "Ăn uống", note: "Cơm", date: "2026-11-30" },
+    { id: 2, amount: 30000, category: "Đi lại", note: "Xăng", date: "2026-12-01" },
+    { id: 3, amount: 70000, category: "Ăn uống", note: "Trà sữa, bánh", date: "2026-12-01" },
+    { id: 4, amount: 200000, category: "Học tập", note: 'Sách "Python"', date: "2026-12-05" },
+];
+
+test("sortNewestFirst: ngày mới trước, cùng ngày thì id lớn trước, không đổi mảng gốc", () => {
+    const before = SAMPLE.map((e) => e.id);
+    assert.deepEqual(sortNewestFirst(SAMPLE).map((e) => e.id), [4, 3, 2, 1]);
+    assert.deepEqual(SAMPLE.map((e) => e.id), before);
+});
+
+test("filterByMonth: lọc theo tháng, bỏ trống thì lấy tất cả", () => {
+    assert.deepEqual(filterByMonth(SAMPLE, "2026-12").map((e) => e.id), [2, 3, 4]);
+    assert.deepEqual(filterByMonth(SAMPLE, "2026-11").map((e) => e.id), [1]);
+    assert.equal(filterByMonth(SAMPLE, "").length, 4);
+    assert.equal(filterByMonth(SAMPLE, "2025-01").length, 0);
+});
+
+test("totalAmount: cộng tổng, danh sách rỗng bằng 0", () => {
+    assert.equal(totalAmount(SAMPLE), 350000);
+    assert.equal(totalAmount([]), 0);
+});
+
+test("totalsByCategory: gộp theo danh mục, sắp xếp giảm dần, có phần trăm", () => {
+    assert.deepEqual(totalsByCategory(SAMPLE), [
+        { category: "Học tập", total: 200000, percent: 57 },
+        { category: "Ăn uống", total: 120000, percent: 34 },
+        { category: "Đi lại", total: 30000, percent: 9 },
+    ]);
+    assert.deepEqual(totalsByCategory([]), []);
+});
+
+test("toCsv: có tiêu đề, ngày mới trước, escape dấu phẩy và nháy kép", () => {
+    const lines = toCsv(SAMPLE).split("\n");
+    assert.equal(lines[0], "date,category,amount,note");
+    assert.equal(lines[1], '2026-12-05,Học tập,200000,"Sách ""Python"""');
+    assert.equal(lines[2], '2026-12-01,Ăn uống,70000,"Trà sữa, bánh"');
+    assert.equal(lines.length, 5);
+});
+
+test("toCsv: danh sách rỗng chỉ có dòng tiêu đề", () => {
+    assert.equal(toCsv([]), "date,category,amount,note");
 });
