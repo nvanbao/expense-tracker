@@ -24,18 +24,44 @@
             <label>Ngày
                 <input id="date" type="date">
             </label>
-            <button type="submit">Thêm khoản chi</button>
+            <div class="form-actions">
+                <button id="submit-btn" type="submit">Thêm khoản chi</button>
+                <button id="cancel-edit" type="button" hidden>Hủy sửa</button>
+            </div>
             <p id="form-error" role="alert"></p>
         </form>
+
+        <section class="card budget-card">
+            <div class="budget-row">
+                <label>Ngân sách tháng (<span id="budget-month-label"></span>)
+                    <input id="budget-input" type="text" inputmode="decimal" placeholder="Ví dụ: 5tr hoặc 3.000.000" autocomplete="off">
+                </label>
+                <button id="save-budget" type="button">Lưu</button>
+                <button id="clear-budget" type="button" hidden>Xóa</button>
+            </div>
+            <p id="budget-error" role="alert"></p>
+            <div id="budget-summary" hidden>
+                <p id="budget-status"></p>
+                <div class="bar"><div id="budget-bar-fill" class="bar-fill"></div></div>
+            </div>
+        </section>
 
         <section class="card">
             <div class="toolbar">
                 <label>Tháng
                     <input id="month-filter" type="month">
                 </label>
+                <label>Danh mục
+                    <select id="category-filter">
+                        <option value="">Tất cả danh mục</option>
+                    </select>
+                </label>
                 <button id="clear-month" type="button">Tất cả</button>
                 <button id="export-csv" type="button">Xuất CSV</button>
             </div>
+            <label class="search-label">Tìm kiếm ghi chú
+                <input id="search-input" type="search" placeholder="Nhập từ khóa ghi chú hoặc danh mục..." autocomplete="off">
+            </label>
             <p id="total"></p>
             <div id="by-category"></div>
             <p id="empty">Chưa có khoản chi nào.</p>
