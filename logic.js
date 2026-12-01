@@ -1,3 +1,5 @@
+const CATEGORIES = ["Ăn uống", "Đi lại", "Học tập", "Giải trí", "Khác"];
+
 function parseAmount(input) {
     if (typeof input === "number") {
         return Number.isInteger(input) && input > 0 ? input : null;
@@ -20,6 +22,32 @@ function parseAmount(input) {
     return value > 0 && Number.isSafeInteger(value) ? value : null;
 }
 
+function formatVND(amount) {
+    return new Intl.NumberFormat("vi-VN").format(amount) + " ₫";
+}
+
+function isValidDate(text) {
+    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(text);
+    if (!match) return false;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    const day = Number(match[3]);
+    const date = new Date(Date.UTC(year, month - 1, day));
+    return (
+        date.getUTCFullYear() === year &&
+        date.getUTCMonth() === month - 1 &&
+        date.getUTCDate() === day
+    );
+}
+
+function createExpense({ amount, category, note, date }, id) {
+    const value = parseAmount(amount);
+    if (value === null) throw new Error("Số tiền không hợp lệ");
+    if (!CATEGORIES.includes(category)) throw new Error("Danh mục không hợp lệ");
+    if (!isValidDate(date)) throw new Error("Ngày không hợp lệ");
+    return { id, amount: value, category, note: (note || "").trim(), date };
+}
+
 if (typeof module !== "undefined" && module.exports) {
-    module.exports = { parseAmount };
+    module.exports = { CATEGORIES, parseAmount, formatVND, isValidDate, createExpense };
 }
