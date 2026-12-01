@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <meta name="description" content="Theo dõi chi tiêu cá nhân: thêm khoản chi, lọc theo tháng, thống kê theo danh mục.">
+</head>
+<body>
+    <main class="app">
+        <h1>Expense Tracker</h1>
+
+        <form id="expense-form" class="card">
+            <label>Số tiền
+                <input id="amount" type="text" inputmode="decimal" placeholder="50000 hoặc 50k hoặc 1,5tr" autocomplete="off">
+            </label>
+            <label>Danh mục
+                <select id="category"></select>
+            </label>
+            <label>Ghi chú
+                <input id="note" type="text" maxlength="80" placeholder="Không bắt buộc" autocomplete="off">
+            </label>
+            <label>Ngày
+                <input id="date" type="date">
+            </label>
+            <button type="submit">Thêm khoản chi</button>
+            <p id="form-error" role="alert"></p>
+        </form>
+
+        <section class="card">
+            <div class="toolbar">
+                <label>Tháng
+                    <input id="month-filter" type="month">
+                </label>
+                <button id="clear-month" type="button">Tất cả</button>
+                <button id="export-csv" type="button">Xuất CSV</button>
+            </div>
+            <p id="total"></p>
+            <div id="by-category"></div>
+            <p id="empty">Chưa có khoản chi nào.</p>
+            <ul id="expense-list"></ul>
+        </section>
+    </main>
+</body>
+</html>
