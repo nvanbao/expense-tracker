@@ -9,6 +9,7 @@ const errorEl = document.getElementById("form-error");
 const listEl = document.getElementById("expense-list");
 const emptyEl = document.getElementById("empty");
 const totalEl = document.getElementById("total");
+const byCategoryEl = document.getElementById("by-category");
 const monthInput = document.getElementById("month-filter");
 
 function isExpenseShape(e) {
@@ -63,11 +64,32 @@ function removeExpense(id) {
     render();
 }
 
+function renderCategories(items) {
+    byCategoryEl.innerHTML = "";
+    totalsByCategory(items).forEach((row) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "category-row";
+        const label = document.createElement("div");
+        label.className = "category-label";
+        label.textContent = `${row.category}: ${formatVND(row.total)} (${row.percent}%)`;
+        const bar = document.createElement("div");
+        bar.className = "bar";
+        const fill = document.createElement("div");
+        fill.className = "bar-fill";
+        fill.style.width = `${row.percent}%`;
+        bar.appendChild(fill);
+        wrapper.appendChild(label);
+        wrapper.appendChild(bar);
+        byCategoryEl.appendChild(wrapper);
+    });
+}
+
 function render() {
     const items = sortNewestFirst(filterByMonth(expenses, monthInput.value));
     listEl.innerHTML = "";
     emptyEl.hidden = items.length > 0;
     totalEl.textContent = `Tổng chi: ${formatVND(totalAmount(items))}`;
+    renderCategories(items);
     items.forEach((e) => {
         const li = document.createElement("li");
         const text = document.createElement("span");
@@ -114,6 +136,18 @@ monthInput.addEventListener("change", render);
 document.getElementById("clear-month").addEventListener("click", () => {
     monthInput.value = "";
     render();
+});
+
+document.getElementById("export-csv").addEventListener("click", () => {
+    const items = filterByMonth(expenses, monthInput.value);
+    if (items.length === 0) return;
+    const blob = new Blob(["\ufeff" + toCsv(items)], { type: "text/csv;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = monthInput.value ? `chi-tieu-${monthInput.value}.csv` : "chi-tieu.csv";
+    link.click();
+    URL.revokeObjectURL(url);
 });
 
 render();
