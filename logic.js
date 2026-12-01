@@ -73,6 +73,16 @@ function totalAmount(expenses) {
     return expenses.reduce((sum, e) => sum + e.amount, 0);
 }
 
+function budgetStatus(spent, budget) {
+    if (!Number.isInteger(budget) || budget <= 0) return null;
+    const percent = Math.round((spent * 100) / budget);
+    const remaining = budget - spent;
+    let status = "ok";
+    if (spent > budget) status = "exceeded";
+    else if (percent >= 80) status = "warning";
+    return { budget, spent, remaining, percent, status };
+}
+
 function totalsByCategory(expenses) {
     const totals = {};
     expenses.forEach((e) => {
@@ -112,6 +122,7 @@ if (typeof module !== "undefined" && module.exports) {
         sortNewestFirst,
         filterByMonth,
         totalAmount,
+        budgetStatus,
         totalsByCategory,
         toCsv,
     };
