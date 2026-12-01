@@ -48,6 +48,61 @@ function createExpense({ amount, category, note, date }, id) {
     return { id, amount: value, category, note: (note || "").trim(), date };
 }
 
+function sortNewestFirst(expenses) {
+    return expenses.slice().sort((a, b) => {
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        return b.id - a.id;
+    });
+}
+
+function filterByMonth(expenses, month) {
+    if (!month) return expenses.slice();
+    return expenses.filter((e) => e.date.startsWith(month + "-"));
+}
+
+function totalAmount(expenses) {
+    return expenses.reduce((sum, e) => sum + e.amount, 0);
+}
+
+function totalsByCategory(expenses) {
+    const totals = {};
+    expenses.forEach((e) => {
+        totals[e.category] = (totals[e.category] || 0) + e.amount;
+    });
+    const grand = totalAmount(expenses);
+    return Object.keys(totals)
+        .map((category) => ({
+            category,
+            total: totals[category],
+            percent: Math.round((totals[category] * 100) / grand),
+        }))
+        .sort((a, b) => b.total - a.total || a.category.localeCompare(b.category));
+}
+
+function csvCell(value) {
+    const text = String(value);
+    return /[",\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+function toCsv(expenses) {
+    const rows = [["date", "category", "amount", "note"]];
+    sortNewestFirst(expenses).forEach((e) => {
+        rows.push([e.date, e.category, e.amount, e.note]);
+    });
+    return rows.map((row) => row.map(csvCell).join(",")).join("\n");
+}
+
 if (typeof module !== "undefined" && module.exports) {
-    module.exports = { CATEGORIES, parseAmount, formatVND, isValidDate, createExpense };
+    module.exports = {
+        CATEGORIES,
+        parseAmount,
+        formatVND,
+        isValidDate,
+        createExpense,
+        sortNewestFirst,
+        filterByMonth,
+        totalAmount,
+        totalsByCategory,
+        toCsv,
+    };
 }
