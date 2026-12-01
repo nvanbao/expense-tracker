@@ -1,0 +1,9 @@
+{
+  "name": "expense-tracker",
+  "version": "1.0.0",
+  "description": "Theo dõi chi tiêu cá nhân bằng HTML, CSS, JavaScript thuần, có unit test cho phần logic",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  }
+}
