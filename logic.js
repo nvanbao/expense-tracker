@@ -48,6 +48,15 @@ function createExpense({ amount, category, note, date }, id) {
     return { id, amount: value, category, note: (note || "").trim(), date };
 }
 
+function updateExpense(expenses, id, fields) {
+    const index = expenses.findIndex((e) => e.id === id);
+    if (index === -1) throw new Error("Không tìm thấy khoản chi");
+    const updated = createExpense(fields, id);
+    const next = expenses.slice();
+    next[index] = updated;
+    return next;
+}
+
 function sortNewestFirst(expenses) {
     return expenses.slice().sort((a, b) => {
         if (a.date !== b.date) return a.date < b.date ? 1 : -1;
@@ -99,6 +108,7 @@ if (typeof module !== "undefined" && module.exports) {
         formatVND,
         isValidDate,
         createExpense,
+        updateExpense,
         sortNewestFirst,
         filterByMonth,
         totalAmount,
