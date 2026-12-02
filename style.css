@@ -146,6 +146,108 @@ button[type="submit"] {
     background: #fecaca;
 }
 
+.form-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.form-actions button[type="submit"] {
+    flex: 1;
+}
+
+#cancel-edit {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+#cancel-edit:hover {
+    background: #cbd5e1;
+}
+
+#expense-form.editing {
+    outline: 2px solid #2563eb;
+}
+
+.budget-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.budget-row label {
+    flex: 1;
+    min-width: 180px;
+    margin-bottom: 0;
+}
+
+#clear-budget {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+#clear-budget:hover {
+    background: #cbd5e1;
+}
+
+#budget-error {
+    min-height: 1.2em;
+    margin: 6px 0 0;
+    color: #dc2626;
+    font-size: 0.9rem;
+}
+
+#budget-status {
+    margin: 8px 0 6px;
+    font-size: 0.92rem;
+    font-weight: bold;
+}
+
+#budget-status.ok {
+    color: #16a34a;
+}
+
+#budget-status.warning {
+    color: #d97706;
+}
+
+#budget-status.exceeded {
+    color: #dc2626;
+}
+
+.bar-fill.ok {
+    background: #16a34a;
+}
+
+.bar-fill.warning {
+    background: #f59e0b;
+}
+
+.bar-fill.exceeded {
+    background: #dc2626;
+}
+
+.search-label {
+    margin-bottom: 14px;
+}
+
+.item-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.edit {
+    padding: 4px 10px;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 0.85rem;
+}
+
+.edit:hover {
+    background: #bfdbfe;
+}
+
 @media (prefers-color-scheme: dark) {
     body {
         background: #0f172a;
@@ -187,5 +289,32 @@ button[type="submit"] {
 
     .remove:hover {
         background: #991b1b;
+    }
+
+    #cancel-edit,
+    #clear-budget {
+        background: #334155;
+        color: #e2e8f0;
+    }
+
+    .edit {
+        background: #1e3a8a;
+        color: #bfdbfe;
+    }
+
+    .edit:hover {
+        background: #1d4ed8;
+    }
+
+    #budget-status.ok {
+        color: #4ade80;
+    }
+
+    #budget-status.warning {
+        color: #fbbf24;
+    }
+
+    #budget-status.exceeded {
+        color: #f87171;
     }
 }
