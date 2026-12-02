@@ -11,6 +11,8 @@ const emptyEl = document.getElementById("empty");
 const totalEl = document.getElementById("total");
 const byCategoryEl = document.getElementById("by-category");
 const monthInput = document.getElementById("month-filter");
+const submitBtn = document.getElementById("submit-btn");
+const cancelEditBtn = document.getElementById("cancel-edit");
 
 function isExpenseShape(e) {
     return (
@@ -49,6 +51,7 @@ function todayString() {
 }
 
 let expenses = loadExpenses();
+let editingId = null;
 
 CATEGORIES.forEach((name) => {
     const option = document.createElement("option");
@@ -58,7 +61,32 @@ CATEGORIES.forEach((name) => {
 });
 dateInput.value = todayString();
 
+function startEdit(expense) {
+    editingId = expense.id;
+    amountInput.value = String(expense.amount);
+    categorySelect.value = expense.category;
+    noteInput.value = expense.note;
+    dateInput.value = expense.date;
+    errorEl.textContent = "";
+    if (submitBtn) submitBtn.textContent = "Lưu thay đổi";
+    if (cancelEditBtn) cancelEditBtn.hidden = false;
+    form.classList.add("editing");
+    amountInput.focus();
+}
+
+function cancelEdit() {
+    editingId = null;
+    amountInput.value = "";
+    noteInput.value = "";
+    dateInput.value = todayString();
+    errorEl.textContent = "";
+    if (submitBtn) submitBtn.textContent = "Thêm khoản chi";
+    if (cancelEditBtn) cancelEditBtn.hidden = true;
+    form.classList.remove("editing");
+}
+
 function removeExpense(id) {
+    if (editingId === id) cancelEdit();
     expenses = expenses.filter((e) => e.id !== id);
     saveExpenses();
     render();
@@ -94,42 +122,57 @@ function render() {
         const li = document.createElement("li");
         const text = document.createElement("span");
         text.textContent = `${e.date} · ${e.category} · ${formatVND(e.amount)}` + (e.note ? ` · ${e.note}` : "");
+        const actions = document.createElement("div");
+        actions.className = "item-actions";
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Sửa";
+        editBtn.className = "edit";
+        editBtn.type = "button";
+        editBtn.addEventListener("click", () => startEdit(e));
         const removeBtn = document.createElement("button");
         removeBtn.textContent = "Xóa";
         removeBtn.className = "remove";
+        removeBtn.type = "button";
         removeBtn.addEventListener("click", () => removeExpense(e.id));
+        actions.appendChild(editBtn);
+        actions.appendChild(removeBtn);
         li.appendChild(text);
-        li.appendChild(removeBtn);
+        li.appendChild(actions);
         listEl.appendChild(li);
     });
 }
 
 form.addEventListener("submit", (event) => {
     event.preventDefault();
-    const id = expenses.reduce((max, e) => Math.max(max, e.id), 0) + 1;
-    let expense;
+    const fields = {
+        amount: amountInput.value,
+        category: categorySelect.value,
+        note: noteInput.value,
+        date: dateInput.value,
+    };
     try {
-        expense = createExpense(
-            {
-                amount: amountInput.value,
-                category: categorySelect.value,
-                note: noteInput.value,
-                date: dateInput.value,
-            },
-            id
-        );
+        if (editingId !== null) {
+            expenses = updateExpense(expenses, editingId, fields);
+            cancelEdit();
+        } else {
+            const id = expenses.reduce((max, e) => Math.max(max, e.id), 0) + 1;
+            expenses.push(createExpense(fields, id));
+            amountInput.value = "";
+            noteInput.value = "";
+            errorEl.textContent = "";
+        }
     } catch (error) {
         errorEl.textContent = error.message;
         return;
     }
-    expenses.push(expense);
     saveExpenses();
-    amountInput.value = "";
-    noteInput.value = "";
-    errorEl.textContent = "";
     amountInput.focus();
     render();
 });
+
+if (cancelEditBtn) {
+    cancelEditBtn.addEventListener("click", cancelEdit);
+}
 
 monthInput.addEventListener("change", render);
 
