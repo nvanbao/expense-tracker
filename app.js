@@ -10,6 +10,7 @@ const errorEl = document.getElementById("form-error");
 const listEl = document.getElementById("expense-list");
 const emptyEl = document.getElementById("empty");
 const totalEl = document.getElementById("total");
+const topExpenseEl = document.getElementById("top-expense");
 const byCategoryEl = document.getElementById("by-category");
 const monthInput = document.getElementById("month-filter");
 const categoryFilter = document.getElementById("category-filter");
@@ -193,6 +194,15 @@ function render() {
     listEl.innerHTML = "";
     emptyEl.hidden = items.length > 0;
     totalEl.textContent = `Tổng chi: ${formatVND(totalAmount(items))}`;
+    const top = topExpense(items);
+    if (topExpenseEl) {
+        if (top) {
+            topExpenseEl.hidden = false;
+            topExpenseEl.textContent = `Khoản chi lớn nhất: ${formatVND(top.amount)} (${top.category}${top.note ? ` · ${top.note}` : ""})`;
+        } else {
+            topExpenseEl.hidden = true;
+        }
+    }
     renderCategories(items);
     renderBudget();
     items.forEach((e) => {
