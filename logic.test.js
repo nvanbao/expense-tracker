@@ -11,6 +11,7 @@ const {
     filterByMonth,
     filterExpenses,
     totalAmount,
+    topExpense,
     budgetStatus,
     totalsByCategory,
     toCsv,
@@ -191,4 +192,10 @@ test("filterExpenses: kết hợp lọc tháng, danh mục và từ khóa", () =
         filterExpenses(SAMPLE, { month: "2026-12", category: "Ăn uống", query: "bánh" }).map((e) => e.id),
         [3]
     );
+});
+
+test("topExpense: trả về khoản chi lớn nhất hoặc null khi rỗng", () => {
+    assert.equal(topExpense([]), null);
+    assert.equal(topExpense(SAMPLE).id, 4);
+    assert.equal(topExpense(SAMPLE).amount, 200000);
 });
