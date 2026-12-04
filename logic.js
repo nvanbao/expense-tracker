@@ -82,6 +82,11 @@ function totalAmount(expenses) {
     return expenses.reduce((sum, e) => sum + e.amount, 0);
 }
 
+function topExpense(expenses) {
+    if (!expenses.length) return null;
+    return expenses.reduce((best, cur) => (cur.amount > best.amount ? cur : best), expenses[0]);
+}
+
 function budgetStatus(spent, budget) {
     if (!Number.isInteger(budget) || budget <= 0) return null;
     const percent = Math.round((spent * 100) / budget);
@@ -132,6 +137,7 @@ if (typeof module !== "undefined" && module.exports) {
         filterByMonth,
         filterExpenses,
         totalAmount,
+        topExpense,
         budgetStatus,
         totalsByCategory,
         toCsv,
