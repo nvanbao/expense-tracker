@@ -87,6 +87,12 @@ function topExpense(expenses) {
     return expenses.reduce((best, cur) => (cur.amount > best.amount ? cur : best), expenses[0]);
 }
 
+function dailyAverage(expenses) {
+    if (!expenses.length) return 0;
+    const activeDays = new Set(expenses.map((e) => e.date)).size;
+    return Math.round(totalAmount(expenses) / activeDays);
+}
+
 function budgetStatus(spent, budget) {
     if (!Number.isInteger(budget) || budget <= 0) return null;
     const percent = Math.round((spent * 100) / budget);
@@ -138,6 +144,7 @@ if (typeof module !== "undefined" && module.exports) {
         filterExpenses,
         totalAmount,
         topExpense,
+        dailyAverage,
         budgetStatus,
         totalsByCategory,
         toCsv,
