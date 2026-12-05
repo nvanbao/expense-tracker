@@ -198,7 +198,9 @@ function render() {
     if (topExpenseEl) {
         if (top) {
             topExpenseEl.hidden = false;
-            topExpenseEl.textContent = `Khoản chi lớn nhất: ${formatVND(top.amount)} (${top.category}${top.note ? ` · ${top.note}` : ""})`;
+            topExpenseEl.textContent =
+                `Lớn nhất: ${formatVND(top.amount)} (${top.category}${top.note ? ` · ${top.note}` : ""})` +
+                ` · Trung bình/ngày: ${formatVND(dailyAverage(items))}`;
         } else {
             topExpenseEl.hidden = true;
         }
