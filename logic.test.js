@@ -12,6 +12,7 @@ const {
     filterExpenses,
     totalAmount,
     topExpense,
+    dailyAverage,
     budgetStatus,
     totalsByCategory,
     toCsv,
@@ -198,4 +199,10 @@ test("topExpense: trả về khoản chi lớn nhất hoặc null khi rỗng", (
     assert.equal(topExpense([]), null);
     assert.equal(topExpense(SAMPLE).id, 4);
     assert.equal(topExpense(SAMPLE).amount, 200000);
+});
+
+test("dailyAverage: tính trung bình theo số ngày có chi tiêu", () => {
+    assert.equal(dailyAverage([]), 0);
+    // SAMPLE có 3 ngày khác nhau (30/11, 01/12, 05/12), tổng 350000 => ~116667
+    assert.equal(dailyAverage(SAMPLE), 116667);
 });
