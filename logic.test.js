@@ -16,6 +16,7 @@ const {
     budgetStatus,
     totalsByCategory,
     toCsv,
+    validateImportedExpenses,
 } = require("./logic.js");
 
 test("parseAmount: số nguyên thường", () => {
@@ -205,4 +206,20 @@ test("dailyAverage: tính trung bình theo số ngày có chi tiêu", () => {
     assert.equal(dailyAverage([]), 0);
     // SAMPLE có 3 ngày khác nhau (30/11, 01/12, 05/12), tổng 350000 => ~116667
     assert.equal(dailyAverage(SAMPLE), 116667);
+});
+
+test("validateImportedExpenses: khôi phục danh sách hợp lệ và chuẩn hóa id", () => {
+    const imported = validateImportedExpenses([
+        { amount: 50000, category: "Ăn uống", note: " Phở ", date: "2026-12-01" },
+        { amount: "20k", category: "Đi lại", date: "2026-12-02" },
+    ]);
+    assert.equal(imported.length, 2);
+    assert.deepEqual(imported[0], { id: 1, amount: 50000, category: "Ăn uống", note: "Phở", date: "2026-12-01" });
+    assert.equal(imported[1].id, 2);
+    assert.equal(imported[1].amount, 20000);
+});
+
+test("validateImportedExpenses: từ chối dữ liệu không phải mảng hoặc phần tử sai", () => {
+    assert.throws(() => validateImportedExpenses({}), /mảng JSON/);
+    assert.throws(() => validateImportedExpenses([{ amount: -5, category: "Khác", date: "2026-12-01" }]), /Số tiền/);
 });
