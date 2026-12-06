@@ -310,4 +310,46 @@ document.getElementById("export-csv").addEventListener("click", () => {
     URL.revokeObjectURL(url);
 });
 
+const backupStatusEl = document.getElementById("backup-status");
+const exportJsonBtn = document.getElementById("export-json");
+const importJsonInput = document.getElementById("import-json");
+
+if (exportJsonBtn) {
+    exportJsonBtn.addEventListener("click", () => {
+        if (expenses.length === 0) {
+            if (backupStatusEl) backupStatusEl.textContent = "Chưa có dữ liệu để sao lưu.";
+            return;
+        }
+        const blob = new Blob([JSON.stringify(expenses, null, 2)], { type: "application/json;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = `expense-backup-${todayString()}.json`;
+        link.click();
+        URL.revokeObjectURL(url);
+        if (backupStatusEl) backupStatusEl.textContent = `Đã sao lưu ${expenses.length} khoản chi.`;
+    });
+}
+
+if (importJsonInput) {
+    importJsonInput.addEventListener("change", async (event) => {
+        const file = event.target.files && event.target.files[0];
+        if (!file) return;
+        try {
+            const text = await file.text();
+            const parsed = JSON.parse(text);
+            const restored = validateImportedExpenses(parsed);
+            expenses = restored;
+            saveExpenses();
+            cancelEdit();
+            render();
+            if (backupStatusEl) backupStatusEl.textContent = `Đã khôi phục ${restored.length} khoản chi.`;
+        } catch (err) {
+            if (backupStatusEl) backupStatusEl.textContent = err.message || "File sao lưu không hợp lệ.";
+        } finally {
+            importJsonInput.value = "";
+        }
+    });
+}
+
 render();

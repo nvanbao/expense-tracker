@@ -67,6 +67,13 @@
             <div id="by-category"></div>
             <p id="empty">Chưa có khoản chi nào.</p>
             <ul id="expense-list"></ul>
+            <div class="backup-bar">
+                <button id="export-json" type="button">Sao lưu JSON</button>
+                <label class="import-label">Khôi phục JSON
+                    <input id="import-json" type="file" accept="application/json,.json" hidden>
+                </label>
+                <span id="backup-status" role="status"></span>
+            </div>
         </section>
     </main>
     <script src="logic.js"></script>

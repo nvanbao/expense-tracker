@@ -254,6 +254,38 @@ button[type="submit"] {
     background: #bfdbfe;
 }
 
+.backup-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #e2e8f0;
+}
+
+.backup-bar button,
+.import-label {
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 0.85rem;
+    cursor: pointer;
+    margin-bottom: 0;
+    display: inline-block;
+}
+
+.backup-bar button:hover,
+.import-label:hover {
+    background: #e2e8f0;
+}
+
+#backup-status {
+    font-size: 0.85rem;
+    color: #475569;
+}
+
 @media (prefers-color-scheme: dark) {
     body {
         background: #0f172a;
