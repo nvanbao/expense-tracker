@@ -131,6 +131,24 @@ function toCsv(expenses) {
     return rows.map((row) => row.map(csvCell).join(",")).join("\n");
 }
 
+function validateImportedExpenses(raw) {
+    if (!Array.isArray(raw)) throw new Error("Dữ liệu sao lưu phải là một mảng JSON");
+    return raw.map((item, idx) => {
+        if (!item || typeof item !== "object") {
+            throw new Error(`Khoản chi #${idx + 1} không hợp lệ`);
+        }
+        return createExpense(
+            {
+                amount: item.amount,
+                category: item.category,
+                note: item.note,
+                date: item.date,
+            },
+            idx + 1
+        );
+    });
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -148,5 +166,6 @@ if (typeof module !== "undefined" && module.exports) {
         budgetStatus,
         totalsByCategory,
         toCsv,
+        validateImportedExpenses,
     };
 }
