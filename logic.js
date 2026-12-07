@@ -93,6 +93,17 @@ function dailyAverage(expenses) {
     return Math.round(totalAmount(expenses) / activeDays);
 }
 
+function monthlyTotals(expenses) {
+    const groups = {};
+    expenses.forEach((e) => {
+        const month = e.date.slice(0, 7);
+        if (!groups[month]) groups[month] = { month, total: 0, count: 0 };
+        groups[month].total += e.amount;
+        groups[month].count += 1;
+    });
+    return Object.values(groups).sort((a, b) => (a.month < b.month ? 1 : -1));
+}
+
 function budgetStatus(spent, budget) {
     if (!Number.isInteger(budget) || budget <= 0) return null;
     const percent = Math.round((spent * 100) / budget);
@@ -163,6 +174,7 @@ if (typeof module !== "undefined" && module.exports) {
         totalAmount,
         topExpense,
         dailyAverage,
+        monthlyTotals,
         budgetStatus,
         totalsByCategory,
         toCsv,
