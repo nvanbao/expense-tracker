@@ -13,6 +13,7 @@ const {
     totalAmount,
     topExpense,
     dailyAverage,
+    monthlyTotals,
     budgetStatus,
     totalsByCategory,
     toCsv,
@@ -222,4 +223,12 @@ test("validateImportedExpenses: khôi phục danh sách hợp lệ và chuẩn h
 test("validateImportedExpenses: từ chối dữ liệu không phải mảng hoặc phần tử sai", () => {
     assert.throws(() => validateImportedExpenses({}), /mảng JSON/);
     assert.throws(() => validateImportedExpenses([{ amount: -5, category: "Khác", date: "2026-12-01" }]), /Số tiền/);
+});
+
+test("monthlyTotals: gom tổng theo tháng mới nhất trước", () => {
+    assert.deepEqual(monthlyTotals([]), []);
+    assert.deepEqual(monthlyTotals(SAMPLE), [
+        { month: "2026-12", total: 300000, count: 3 },
+        { month: "2026-11", total: 50000, count: 1 },
+    ]);
 });
