@@ -286,6 +286,33 @@ button[type="submit"] {
     color: #475569;
 }
 
+.trend-box {
+    margin: 12px 0;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    font-size: 0.9rem;
+}
+
+.trend-box summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: #334155;
+}
+
+#monthly-trend {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+#monthly-trend li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-top: 1px dashed #cbd5e1;
+}
+
 @media (prefers-color-scheme: dark) {
     body {
         background: #0f172a;

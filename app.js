@@ -12,6 +12,7 @@ const emptyEl = document.getElementById("empty");
 const totalEl = document.getElementById("total");
 const topExpenseEl = document.getElementById("top-expense");
 const byCategoryEl = document.getElementById("by-category");
+const monthlyTrendEl = document.getElementById("monthly-trend");
 const monthInput = document.getElementById("month-filter");
 const categoryFilter = document.getElementById("category-filter");
 const searchInput = document.getElementById("search-input");
@@ -189,6 +190,23 @@ function getFilteredItems() {
     });
 }
 
+function renderMonthlyTrend() {
+    if (!monthlyTrendEl) return;
+    const rows = monthlyTotals(expenses);
+    monthlyTrendEl.innerHTML = "";
+    if (rows.length === 0) {
+        const li = document.createElement("li");
+        li.textContent = "Chưa có dữ liệu các tháng.";
+        monthlyTrendEl.appendChild(li);
+        return;
+    }
+    rows.slice(0, 6).forEach((row) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<span>${row.month} (${row.count} khoản)</span><strong>${formatVND(row.total)}</strong>`;
+        monthlyTrendEl.appendChild(li);
+    });
+}
+
 function render() {
     const items = sortNewestFirst(getFilteredItems());
     listEl.innerHTML = "";
@@ -207,6 +225,7 @@ function render() {
     }
     renderCategories(items);
     renderBudget();
+    renderMonthlyTrend();
     items.forEach((e) => {
         const li = document.createElement("li");
         const text = document.createElement("span");
