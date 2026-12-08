@@ -62,6 +62,14 @@
             <label class="search-label">Tìm kiếm ghi chú
                 <input id="search-input" type="search" placeholder="Nhập từ khóa ghi chú hoặc danh mục..." autocomplete="off">
             </label>
+            <label class="search-label">Sắp xếp
+                <select id="sort-by">
+                    <option value="newest">Mới nhất trước</option>
+                    <option value="oldest">Cũ nhất trước</option>
+                    <option value="amount_desc">Số tiền: cao → thấp</option>
+                    <option value="amount_asc">Số tiền: thấp → cao</option>
+                </select>
+            </label>
             <p id="total"></p>
             <p id="top-expense" hidden></p>
             <div id="by-category"></div>

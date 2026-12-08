@@ -16,6 +16,7 @@ const monthlyTrendEl = document.getElementById("monthly-trend");
 const monthInput = document.getElementById("month-filter");
 const categoryFilter = document.getElementById("category-filter");
 const searchInput = document.getElementById("search-input");
+const sortBySelect = document.getElementById("sort-by");
 const submitBtn = document.getElementById("submit-btn");
 const cancelEditBtn = document.getElementById("cancel-edit");
 const budgetMonthLabel = document.getElementById("budget-month-label");
@@ -208,7 +209,8 @@ function renderMonthlyTrend() {
 }
 
 function render() {
-    const items = sortNewestFirst(getFilteredItems());
+    const sortMode = sortBySelect ? sortBySelect.value : "newest";
+    const items = sortExpenses(getFilteredItems(), sortMode);
     listEl.innerHTML = "";
     emptyEl.hidden = items.length > 0;
     totalEl.textContent = `Tổng chi: ${formatVND(totalAmount(items))}`;
@@ -285,6 +287,7 @@ if (cancelEditBtn) {
 monthInput.addEventListener("change", render);
 if (categoryFilter) categoryFilter.addEventListener("change", render);
 if (searchInput) searchInput.addEventListener("input", render);
+if (sortBySelect) sortBySelect.addEventListener("change", render);
 
 if (saveBudgetBtn) {
     saveBudgetBtn.addEventListener("click", () => {
