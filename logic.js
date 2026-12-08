@@ -64,6 +64,22 @@ function sortNewestFirst(expenses) {
     });
 }
 
+function sortExpenses(expenses, mode = "newest") {
+    if (mode === "oldest") {
+        return expenses.slice().sort((a, b) => {
+            if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+            return a.id - b.id;
+        });
+    }
+    if (mode === "amount_desc") {
+        return sortNewestFirst(expenses).sort((a, b) => b.amount - a.amount);
+    }
+    if (mode === "amount_asc") {
+        return sortNewestFirst(expenses).sort((a, b) => a.amount - b.amount);
+    }
+    return sortNewestFirst(expenses);
+}
+
 function filterByMonth(expenses, month) {
     if (!month) return expenses.slice();
     return expenses.filter((e) => e.date.startsWith(month + "-"));
@@ -169,6 +185,7 @@ if (typeof module !== "undefined" && module.exports) {
         createExpense,
         updateExpense,
         sortNewestFirst,
+        sortExpenses,
         filterByMonth,
         filterExpenses,
         totalAmount,
