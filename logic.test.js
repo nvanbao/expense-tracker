@@ -8,6 +8,7 @@ const {
     createExpense,
     updateExpense,
     sortNewestFirst,
+    sortExpenses,
     filterByMonth,
     filterExpenses,
     totalAmount,
@@ -231,4 +232,11 @@ test("monthlyTotals: gom tổng theo tháng mới nhất trước", () => {
         { month: "2026-12", total: 300000, count: 3 },
         { month: "2026-11", total: 50000, count: 1 },
     ]);
+});
+
+test("sortExpenses: sắp xếp theo ngày cũ nhất hoặc theo số tiền", () => {
+    assert.deepEqual(sortExpenses(SAMPLE, "oldest").map((e) => e.id), [1, 2, 3, 4]);
+    assert.deepEqual(sortExpenses(SAMPLE, "amount_desc").map((e) => e.id), [4, 3, 1, 2]);
+    assert.deepEqual(sortExpenses(SAMPLE, "amount_asc").map((e) => e.id), [2, 1, 3, 4]);
+    assert.deepEqual(sortExpenses(SAMPLE, "newest").map((e) => e.id), [4, 3, 2, 1]);
 });
