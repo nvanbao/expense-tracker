@@ -131,6 +131,18 @@ function removeExpense(id) {
     render();
 }
 
+const clearAllBtn = document.getElementById("clear-all");
+if (clearAllBtn) {
+    clearAllBtn.addEventListener("click", () => {
+        if (!expenses.length) return;
+        if (!confirm(`Xóa toàn bộ ${expenses.length} khoản chi? Hành động này không thể hoàn tác.`)) return;
+        if (editingId !== null) cancelEdit();
+        expenses = [];
+        saveExpenses();
+        render();
+    });
+}
+
 function renderCategories(items) {
     byCategoryEl.innerHTML = "";
     totalsByCategory(items).forEach((row) => {

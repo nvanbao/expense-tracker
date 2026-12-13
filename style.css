@@ -383,3 +383,13 @@ button[type="submit"] {
         color: #f87171;
     }
 }
+
+.danger-btn {
+    background: #fef2f2;
+    color: #b91c1c;
+    border-color: #fecaca;
+}
+
+.danger-btn:hover {
+    background: #fee2e2;
+}
