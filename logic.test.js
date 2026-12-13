@@ -17,6 +17,7 @@ const {
     monthlyTotals,
     budgetStatus,
     totalsByCategory,
+    categoryCount,
     toCsv,
     validateImportedExpenses,
 } = require("./logic.js");
@@ -239,4 +240,13 @@ test("sortExpenses: sắp xếp theo ngày cũ nhất hoặc theo số tiền", 
     assert.deepEqual(sortExpenses(SAMPLE, "amount_desc").map((e) => e.id), [4, 3, 1, 2]);
     assert.deepEqual(sortExpenses(SAMPLE, "amount_asc").map((e) => e.id), [2, 1, 3, 4]);
     assert.deepEqual(sortExpenses(SAMPLE, "newest").map((e) => e.id), [4, 3, 2, 1]);
+});
+
+test("categoryCount: đếm số khoản chi theo từng danh mục", () => {
+    assert.deepEqual(categoryCount(SAMPLE), {
+        "Ăn uống": 2,
+        "Đi lại": 1,
+        "Học tập": 1,
+    });
+    assert.deepEqual(categoryCount([]), {});
 });
