@@ -176,6 +176,14 @@ function validateImportedExpenses(raw) {
     });
 }
 
+function categoryCount(expenses) {
+    const counts = {};
+    expenses.forEach((e) => {
+        counts[e.category] = (counts[e.category] || 0) + 1;
+    });
+    return counts;
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -194,6 +202,7 @@ if (typeof module !== "undefined" && module.exports) {
         monthlyTotals,
         budgetStatus,
         totalsByCategory,
+        categoryCount,
         toCsv,
         validateImportedExpenses,
     };
