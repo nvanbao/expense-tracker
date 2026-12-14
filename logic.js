@@ -184,6 +184,11 @@ function categoryCount(expenses) {
     return counts;
 }
 
+function averagePerExpense(expenses) {
+    if (!expenses.length) return 0;
+    return Math.round(totalAmount(expenses) / expenses.length);
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -203,6 +208,7 @@ if (typeof module !== "undefined" && module.exports) {
         budgetStatus,
         totalsByCategory,
         categoryCount,
+        averagePerExpense,
         toCsv,
         validateImportedExpenses,
     };
