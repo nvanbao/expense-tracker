@@ -19,6 +19,7 @@ const {
     totalsByCategory,
     categoryCount,
     averagePerExpense,
+    largestCategory,
     toCsv,
     validateImportedExpenses,
 } = require("./logic.js");
@@ -255,4 +256,13 @@ test("categoryCount: đếm số khoản chi theo từng danh mục", () => {
 test("averagePerExpense: tính trung bình mỗi khoản chi, rỗng trả về 0", () => {
     assert.equal(averagePerExpense(SAMPLE), 87500);
     assert.equal(averagePerExpense([]), 0);
+});
+
+test("largestCategory: trả về danh mục chi nhiều nhất hoặc null khi rỗng", () => {
+    assert.deepEqual(largestCategory(SAMPLE), {
+        category: "Học tập",
+        total: 200000,
+        percent: 57,
+    });
+    assert.equal(largestCategory([]), null);
 });
