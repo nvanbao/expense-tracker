@@ -189,6 +189,11 @@ function averagePerExpense(expenses) {
     return Math.round(totalAmount(expenses) / expenses.length);
 }
 
+function largestCategory(expenses) {
+    const rows = totalsByCategory(expenses);
+    return rows.length ? rows[0] : null;
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -209,6 +214,7 @@ if (typeof module !== "undefined" && module.exports) {
         totalsByCategory,
         categoryCount,
         averagePerExpense,
+        largestCategory,
         toCsv,
         validateImportedExpenses,
     };
