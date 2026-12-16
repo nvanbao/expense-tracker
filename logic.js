@@ -194,6 +194,10 @@ function largestCategory(expenses) {
     return rows.length ? rows[0] : null;
 }
 
+function spendingDaysCount(expenses) {
+    return new Set(expenses.map((e) => e.date)).size;
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -215,6 +219,7 @@ if (typeof module !== "undefined" && module.exports) {
         categoryCount,
         averagePerExpense,
         largestCategory,
+        spendingDaysCount,
         toCsv,
         validateImportedExpenses,
     };
