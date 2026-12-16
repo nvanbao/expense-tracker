@@ -20,6 +20,7 @@ const {
     categoryCount,
     averagePerExpense,
     largestCategory,
+    spendingDaysCount,
     toCsv,
     validateImportedExpenses,
 } = require("./logic.js");
@@ -265,4 +266,9 @@ test("largestCategory: trả về danh mục chi nhiều nhất hoặc null khi 
         percent: 57,
     });
     assert.equal(largestCategory([]), null);
+});
+
+test("spendingDaysCount: đếm số ngày khác nhau có chi tiêu", () => {
+    assert.equal(spendingDaysCount(SAMPLE), 3);
+    assert.equal(spendingDaysCount([]), 0);
 });
