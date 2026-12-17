@@ -21,6 +21,7 @@ const {
     averagePerExpense,
     largestCategory,
     spendingDaysCount,
+    filterByDateRange,
     toCsv,
     validateImportedExpenses,
 } = require("./logic.js");
@@ -271,4 +272,13 @@ test("largestCategory: trả về danh mục chi nhiều nhất hoặc null khi 
 test("spendingDaysCount: đếm số ngày khác nhau có chi tiêu", () => {
     assert.equal(spendingDaysCount(SAMPLE), 3);
     assert.equal(spendingDaysCount([]), 0);
+});
+
+test("filterByDateRange: lọc khoản chi theo khoảng ngày", () => {
+    assert.deepEqual(
+        filterByDateRange(SAMPLE, "2026-12-01", "2026-12-01").map((e) => e.id),
+        [2, 3]
+    );
+    assert.equal(filterByDateRange(SAMPLE, "2026-12-01", "").length, 3);
+    assert.equal(filterByDateRange(SAMPLE, "", "2026-11-30").length, 1);
 });
