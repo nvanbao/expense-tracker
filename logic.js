@@ -198,6 +198,14 @@ function spendingDaysCount(expenses) {
     return new Set(expenses.map((e) => e.date)).size;
 }
 
+function filterByDateRange(expenses, startDate, endDate) {
+    return expenses.filter((e) => {
+        if (startDate && e.date < startDate) return false;
+        if (endDate && e.date > endDate) return false;
+        return true;
+    });
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -220,6 +228,7 @@ if (typeof module !== "undefined" && module.exports) {
         averagePerExpense,
         largestCategory,
         spendingDaysCount,
+        filterByDateRange,
         toCsv,
         validateImportedExpenses,
     };
