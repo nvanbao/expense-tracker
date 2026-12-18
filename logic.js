@@ -206,6 +206,11 @@ function filterByDateRange(expenses, startDate, endDate) {
     });
 }
 
+function minExpense(expenses) {
+    if (!expenses.length) return null;
+    return expenses.reduce((min, e) => (e.amount < min.amount ? e : min), expenses[0]);
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -229,6 +234,7 @@ if (typeof module !== "undefined" && module.exports) {
         largestCategory,
         spendingDaysCount,
         filterByDateRange,
+        minExpense,
         toCsv,
         validateImportedExpenses,
     };
