@@ -22,6 +22,7 @@ const {
     largestCategory,
     spendingDaysCount,
     filterByDateRange,
+    minExpense,
     toCsv,
     validateImportedExpenses,
 } = require("./logic.js");
@@ -281,4 +282,9 @@ test("filterByDateRange: lọc khoản chi theo khoảng ngày", () => {
     );
     assert.equal(filterByDateRange(SAMPLE, "2026-12-01", "").length, 3);
     assert.equal(filterByDateRange(SAMPLE, "", "2026-11-30").length, 1);
+});
+
+test("minExpense: trả về khoản chi nhỏ nhất hoặc null khi rỗng", () => {
+    assert.equal(minExpense(SAMPLE).id, 2);
+    assert.equal(minExpense([]), null);
 });
