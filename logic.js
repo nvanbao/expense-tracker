@@ -211,6 +211,16 @@ function minExpense(expenses) {
     return expenses.reduce((min, e) => (e.amount < min.amount ? e : min), expenses[0]);
 }
 
+function maxExpenseDay(expenses) {
+    if (!expenses.length) return null;
+    const byDay = {};
+    expenses.forEach((e) => {
+        byDay[e.date] = (byDay[e.date] || 0) + e.amount;
+    });
+    const bestDate = Object.keys(byDay).sort((a, b) => byDay[b] - byDay[a] || b.localeCompare(a))[0];
+    return { date: bestDate, total: byDay[bestDate] };
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -235,6 +245,7 @@ if (typeof module !== "undefined" && module.exports) {
         spendingDaysCount,
         filterByDateRange,
         minExpense,
+        maxExpenseDay,
         toCsv,
         validateImportedExpenses,
     };
