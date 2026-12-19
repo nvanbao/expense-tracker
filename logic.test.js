@@ -23,6 +23,7 @@ const {
     spendingDaysCount,
     filterByDateRange,
     minExpense,
+    maxExpenseDay,
     toCsv,
     validateImportedExpenses,
 } = require("./logic.js");
@@ -287,4 +288,9 @@ test("filterByDateRange: lọc khoản chi theo khoảng ngày", () => {
 test("minExpense: trả về khoản chi nhỏ nhất hoặc null khi rỗng", () => {
     assert.equal(minExpense(SAMPLE).id, 2);
     assert.equal(minExpense([]), null);
+});
+
+test("maxExpenseDay: trả về ngày chi tiêu nhiều nhất hoặc null khi rỗng", () => {
+    assert.deepEqual(maxExpenseDay(SAMPLE), { date: "2026-12-05", total: 200000 });
+    assert.equal(maxExpenseDay([]), null);
 });
