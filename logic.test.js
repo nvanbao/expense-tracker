@@ -24,6 +24,7 @@ const {
     filterByDateRange,
     minExpense,
     maxExpenseDay,
+    medianExpense,
     toCsv,
     validateImportedExpenses,
 } = require("./logic.js");
@@ -293,4 +294,10 @@ test("minExpense: trả về khoản chi nhỏ nhất hoặc null khi rỗng", (
 test("maxExpenseDay: trả về ngày chi tiêu nhiều nhất hoặc null khi rỗng", () => {
     assert.deepEqual(maxExpenseDay(SAMPLE), { date: "2026-12-05", total: 200000 });
     assert.equal(maxExpenseDay([]), null);
+});
+
+test("medianExpense: tính trung vị số tiền chi tiêu", () => {
+    assert.equal(medianExpense(SAMPLE), 60000);
+    assert.equal(medianExpense([SAMPLE[0]]), 50000);
+    assert.equal(medianExpense([]), 0);
 });
