@@ -25,6 +25,7 @@ const {
     minExpense,
     maxExpenseDay,
     medianExpense,
+    averageByCategory,
     toCsv,
     validateImportedExpenses,
 } = require("./logic.js");
@@ -300,4 +301,13 @@ test("medianExpense: tính trung vị số tiền chi tiêu", () => {
     assert.equal(medianExpense(SAMPLE), 60000);
     assert.equal(medianExpense([SAMPLE[0]]), 50000);
     assert.equal(medianExpense([]), 0);
+});
+
+test("averageByCategory: tính trung bình mỗi khoản chi theo danh mục", () => {
+    assert.deepEqual(averageByCategory(SAMPLE), [
+        { category: "Học tập", average: 200000 },
+        { category: "Ăn uống", average: 60000 },
+        { category: "Đi lại", average: 30000 },
+    ]);
+    assert.deepEqual(averageByCategory([]), []);
 });
