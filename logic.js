@@ -229,6 +229,15 @@ function medianExpense(expenses) {
     return Math.round((sorted[mid - 1] + sorted[mid]) / 2);
 }
 
+function averageByCategory(expenses) {
+    const totals = totalsByCategory(expenses);
+    const counts = categoryCount(expenses);
+    return totals.map((row) => ({
+        category: row.category,
+        average: Math.round(row.total / counts[row.category]),
+    }));
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -255,6 +264,7 @@ if (typeof module !== "undefined" && module.exports) {
         minExpense,
         maxExpenseDay,
         medianExpense,
+        averageByCategory,
         toCsv,
         validateImportedExpenses,
     };
