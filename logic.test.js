@@ -26,6 +26,7 @@ const {
     maxExpenseDay,
     medianExpense,
     averageByCategory,
+    expensesInMonthCount,
     toCsv,
     validateImportedExpenses,
 } = require("./logic.js");
@@ -310,4 +311,10 @@ test("averageByCategory: tính trung bình mỗi khoản chi theo danh mục", (
         { category: "Đi lại", average: 30000 },
     ]);
     assert.deepEqual(averageByCategory([]), []);
+});
+
+test("expensesInMonthCount: đếm số khoản chi trong tháng", () => {
+    assert.equal(expensesInMonthCount(SAMPLE, "2026-12"), 3);
+    assert.equal(expensesInMonthCount(SAMPLE, "2026-11"), 1);
+    assert.equal(expensesInMonthCount(SAMPLE, "2025-01"), 0);
 });
