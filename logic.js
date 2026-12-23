@@ -238,6 +238,10 @@ function averageByCategory(expenses) {
     }));
 }
 
+function expensesInMonthCount(expenses, month) {
+    return filterByMonth(expenses, month).length;
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -265,6 +269,7 @@ if (typeof module !== "undefined" && module.exports) {
         maxExpenseDay,
         medianExpense,
         averageByCategory,
+        expensesInMonthCount,
         toCsv,
         validateImportedExpenses,
     };
