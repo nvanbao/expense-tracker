@@ -242,6 +242,13 @@ function expensesInMonthCount(expenses, month) {
     return filterByMonth(expenses, month).length;
 }
 
+function categoryShare(expenses, category) {
+    const grand = totalAmount(expenses);
+    if (!grand) return 0;
+    const catTotal = totalAmount(expenses.filter((e) => e.category === category));
+    return Math.round((catTotal * 100) / grand);
+}
+
 if (typeof module !== "undefined" && module.exports) {
     module.exports = {
         CATEGORIES,
@@ -270,6 +277,7 @@ if (typeof module !== "undefined" && module.exports) {
         medianExpense,
         averageByCategory,
         expensesInMonthCount,
+        categoryShare,
         toCsv,
         validateImportedExpenses,
     };
