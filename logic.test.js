@@ -27,6 +27,7 @@ const {
     medianExpense,
     averageByCategory,
     expensesInMonthCount,
+    categoryShare,
     toCsv,
     validateImportedExpenses,
 } = require("./logic.js");
@@ -317,4 +318,10 @@ test("expensesInMonthCount: đếm số khoản chi trong tháng", () => {
     assert.equal(expensesInMonthCount(SAMPLE, "2026-12"), 3);
     assert.equal(expensesInMonthCount(SAMPLE, "2026-11"), 1);
     assert.equal(expensesInMonthCount(SAMPLE, "2025-01"), 0);
+});
+
+test("categoryShare: tính phần trăm chi tiêu của một danh mục", () => {
+    assert.equal(categoryShare(SAMPLE, "Ăn uống"), 34);
+    assert.equal(categoryShare(SAMPLE, "Giải trí"), 0);
+    assert.equal(categoryShare([], "Ăn uống"), 0);
 });
